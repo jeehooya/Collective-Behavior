@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>집단행동 홈페이지 초안</title>
+<meta name="claude:search" content="집단행동(CO::ECTIVE BEHAV:OR) 홈페이지의 첫 초안. 흩어진 글자가 커서를 따라 모이는 표지 아래에 소개, 프로젝트, 팀, 멤버, 이웃집단, 자료 영역이 있다. 흑백의 편집 디자인.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Sans+KR:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fff;--ink:#121212;--mute:#9a9a9a;--line:#333;--soft:#cfcfcf;--display:Archivo,'IBM Plex Sans KR',sans-serif;--body:'IBM Plex Sans KR',system-ui,sans-serif;color-scheme:dark}
+/* layout: 흰 표지(글자 무리) 아래 검은 본문, 왼쪽 제목 열 + 오른쪽 목록 열 */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font:300 16px/1.75 var(--body);word-break:keep-all}
+a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid var(--mute);outline-offset:3px}
+ul{list-style:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+.hero{height:100vh;height:100svh;position:relative;--rest:clamp(420px,76vh,720px)}
+.cover{position:absolute;left:0;right:0;top:0;height:100%;background:var(--paper);color:var(--ink);overflow:hidden}
+.cover canvas{position:absolute;left:0;top:0;width:100%;height:100vh;height:100svh}
+.cover{cursor:crosshair}
+.cover h1{position:absolute;left:clamp(16px,4vw,56px);right:16px;bottom:30px;font:300 56px/.92 var(--display);pointer-events:none}
+.cover h1 small{display:block;font:300 18px/.92 var(--body);margin-bottom:8px}
+</style>
+<style>
+.bar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;gap:28px;overflow-x:auto;white-space:nowrap;padding:0 clamp(16px,4vw,56px);background:var(--ink);font-weight:500;font-size:14px}
+.bar a{color:var(--mute);padding:14px 0 12px;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.bar a:hover{color:var(--paper)}
+.bar a[aria-current]{color:var(--paper);border-bottom-color:var(--paper)}
+.bar{transition:background-color .2s}
+.bar.clear{background:transparent}
+.bar.clear a{color:var(--ink)}
+.bar a:focus-visible{outline-offset:-4px}
+section{scroll-margin-top:50px}
+</style>
+<nav class="bar" aria-label="섹션 메뉴"><a href="#about">소개</a><a href="#projects">Project</a><a href="#teams">팀</a><a href="#members">멤버</a><a href="#neighbors">이웃집단</a><a href="#archive">자료</a></nav>
+<div class="hero">
+<header class="cover">
+  <canvas id="swarm" aria-hidden="true"></canvas>
+  <h1><small>집단행동</small>CO::ECTIVE<br>BEHAV:OR</h1>
+</header>
+</div>
+<style>
+section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 48px;padding:72px clamp(16px,4vw,56px);border-bottom:1px solid var(--line)}
+h2{font:400 clamp(28px,3.4vw,44px)/1.15 var(--body);text-wrap:balance}
+h2+p{color:var(--mute);margin-top:12px;max-width:28em}
+@media(max-width:720px){section{grid-template-columns:minmax(0,1fr);padding-block:48px}}
+.lead{font-size:clamp(20px,2.4vw,30px);line-height:1.6;max-width:28em}
+.todo{color:var(--mute)}
+</style>
+<section id="about">
+  <h2>우리는 왜<br>집단행동을 하는가?</h2>
+  <p class="lead todo">[소개 문구 자리] 어떤 집단인지, 무엇을 수집하고 실험하는지 두세 문장으로 적어주세요.</p>
+</section>
+<style>
+.proj li{display:grid;grid-template-columns:5.5em 1fr;gap:16px;align-items:baseline;border-top:1px solid var(--line);padding:22px 0;transition:background .2s,color .2s,padding .2s}
+.proj li:hover{background:var(--paper);color:var(--ink);padding-inline:16px}
+.proj span{font:400 14px var(--display);color:var(--mute);font-variant-numeric:tabular-nums}
+.proj b{font-weight:300;font-size:clamp(20px,2.6vw,34px);line-height:1.35}
+</style>
+<section id="projects">
+  <div><h2>Project</h2><p>최근 것부터</p></div>
+  <ul class="proj">
+    <li><span>여름방학</span><b>매거진 1, 2</b></li>
+    <li><span>Project 5</span><b>경계지대</b></li>
+    <li><span>Project 4</span><b>믿음은 어떻게 만들어지는가</b></li>
+    <li><span>Project 3</span><b>우리가 도시를 경험하는 방식</b></li>
+    <li><span>Project 2</span><b>사랑은 어떤 형태인가?</b></li>
+    <li><span>Project 1</span><b>우리는 왜 집단행동을 하는가?</b></li>
+  </ul>
+</section>
+<style>
+.teams{display:grid;gap:32px}
+.teams h3{font-size:15px;font-weight:400;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:8px}
+.teams li{font:200 clamp(26px,4.4vw,60px)/1.3 var(--body)}
+.teams .run li{color:var(--soft)}
+</style>
+<section id="teams">
+  <div><h2>소음 채집</h2><p>팀 스페이스</p></div>
+  <div class="teams">
+    <div><h3>활동</h3><ul><li>매거진팀</li><li>작업팀</li></ul></div>
+    <div class="run"><h3>운영</h3><ul><li>EDIT TEAM</li><li>DESIGN TEAM</li><li>PRODUCTION TEAM</li></ul></div>
+  </div>
+</section>
+<style>
+.members{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.members li{background:var(--ink);aspect-ratio:1;display:flex;align-items:flex-end;padding:12px;color:var(--mute)}
+.members li:hover{background:var(--paper);color:var(--ink)}
+</style>
+<section id="members">
+  <div><h2>수집과 실험</h2><p>워크 스페이스. 이름은 본인 동의를 받은 뒤 넣어주세요.</p></div>
+  <ul class="members" id="grid"><li>멤버 01</li><li>멤버 02</li><li>멤버 03</li><li>멤버 04</li><li>멤버 05</li><li>멤버 06</li><li>멤버 07</li><li>멤버 08</li></ul>
+</section>
+<style>
+.collab{background:var(--paper);color:var(--ink)}
+</style>
+<section id="neighbors" class="collab">
+  <h2>이웃집단<br>매거진</h2>
+  <p class="lead">[협업 소개 자리] 함께 만든 이웃집단과 결과물을 여기에 싣습니다.</p>
+</section>
+<style>
+details{border-top:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:300;font-size:30px}
+details p{color:var(--mute);padding-top:10px}
+</style>
+<section id="archive">
+  <h2>자료</h2>
+  <div>
+    <details><summary>리소스 허브</summary><p>[공개할 자료 링크 자리]</p></details>
+    <details><summary>건의 및 제안</summary><p>[건의를 받을 연락처나 폼 링크 자리]</p></details>
+    <details><summary>전체 아카이브</summary><p>[Project별 작업물 자리]</p></details>
+  </div>
+</section>
+<style>footer{padding:40px clamp(16px,4vw,56px);color:var(--mute);font:400 14px var(--display)}</style>
+<footer>CO::ECTIVE BEHAV:OR</footer>
+<script>
+const c=document.getElementById('swarm'),x=c.getContext('2d'),cover=c.parentElement,hero=cover.parentElement,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const WORD='COLLECTIVEBEHAVIOR';
+let w=0,H=0,h=0,p=[],m=null,pt=null;
+function make(i){return{x:Math.random()*w,y:Math.random()*H,vx:Math.random()-.5,vy:Math.random()-.5,s:24,t:WORD[i%18],a:.8,r:(Math.random()-.5)*.6,orbit:30+Math.random()*260,dir:Math.random()<.85?1:-1,pull:.6+Math.random()*.8}}
+// scrolling shrinks the header from the full screen to its resting size
+function fit(){const rest=Math.min(720,Math.max(420,innerHeight*.76)),d=Math.max(0,Math.min(scrollY,H-rest));cover.style.top=d+'px';document.querySelector('.bar').classList.toggle('clear',scrollY<8);h=H-d;cover.style.height=h+'px'}
+function size(){const d=devicePixelRatio||1,ow=w,oh=H;w=c.clientWidth;H=hero.clientHeight;c.width=w*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+if(ow)for(const q of p){q.x*=w/ow;q.y*=H/oh}
+const n=Math.round(Math.min(520,w*H/2200));while(p.length<n)p.push(make(p.length));p.length=n;fit();draw()}
+function draw(){x.clearRect(0,0,w,H);x.textAlign='center';x.textBaseline='middle';for(const q of p){x.save();x.translate(q.x,q.y);x.rotate(q.r);x.font='300 '+q.s+'px Archivo,sans-serif';x.fillStyle=`rgba(18,18,18,${q.a})`;x.fillText(q.t,0,0);x.restore()}}
+function step(){
+if(pt){const r=c.getBoundingClientRect(),b=cover.getBoundingClientRect();m=pt.y>=b.top&&pt.y<=b.bottom?{x:pt.x-r.left,y:pt.y-r.top}:null}else m=null;
+const G=48,cells=new Map();
+for(const q of p){const k=(q.x/G|0)+','+(q.y/G|0);(cells.get(k)||cells.set(k,[]).get(k)).push(q)}
+for(const q of p){
+const cx=q.x/G|0,cy=q.y/G|0;let n=0,ax=0,ay=0,sx=0,sy=0;
+for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(const o of cells.get((cx+i)+','+(cy+j))||[]){if(o===q)continue;const dx=q.x-o.x,dy=q.y-o.y,d=Math.hypot(dx,dy);if(d>G||!d)continue;n++;ax+=o.vx;ay+=o.vy;if(d<22){sx+=dx/d*(1-d/22);sy+=dy/d*(1-d/22)}}
+if(n){q.vx+=(ax/n-q.vx)*.04+sx*.25;q.vy+=(ay/n-q.vy)*.04+sy*.25}
+if(m){const dx=m.x-q.x,dy=m.y-q.y,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d,f=Math.max(-1,Math.min(1,(d-q.orbit)/160))*.45*q.pull,sw=d<q.orbit*1.8?.09*q.dir:0;q.vx+=ux*f-uy*sw;q.vy+=uy*f+ux*sw;q.vx*=.94;q.vy*=.94}
+q.vx*=.99;q.vy*=.99;
+if(Math.hypot(q.vx,q.vy)<.25){q.vx+=(Math.random()-.5)*.1;q.vy+=(Math.random()-.5)*.1}
+q.x+=q.vx;q.y+=q.vy;
+if(!m){q.x=(q.x+w)%w;q.y=(q.y+h)%h}}
+draw();requestAnimationFrame(step)}
+const at=e=>pt={x:e.clientX,y:e.clientY},off=()=>pt=null;
+addEventListener('pointermove',at);addEventListener('pointerdown',at);
+addEventListener('touchmove',e=>at(e.touches[0]),{passive:true});addEventListener('touchend',off);addEventListener('touchcancel',off);
+document.documentElement.addEventListener('pointerleave',off);
+addEventListener('scroll',fit,{passive:true});
+// scrolling back up near the header completes the move to full screen
+let last=scrollY,filling=false;
+addEventListener('scroll',()=>{const y=scrollY,up=y<last;last=y;
+if(y<=0||!up){filling=false;return}
+if(!filling&&y<H*.4){filling=true;scrollTo({top:0,behavior:still?'auto':'smooth'})}},{passive:true});
+let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw||hero.clientHeight!==H){lw=innerWidth;size()}else fit()});
+size();document.fonts?.load('300 24px Archivo').then(draw);if(!still)requestAnimationFrame(step);
+// highlight the menu item for the section under the bar
+const links=[...document.querySelectorAll('.bar a')];let cur;
+function spy(){const line=innerHeight*.35,end=scrollY+innerHeight>=document.documentElement.scrollHeight-2;let a=null;
+for(const l of links){if(document.querySelector(l.hash).getBoundingClientRect().top<=line)a=l}
+if(end)a=links[links.length-1];
+if(a===cur)return;cur=a;for(const l of links){l===a?l.setAttribute('aria-current','location'):l.removeAttribute('aria-current')}
+if(a){const b=a.parentElement;b.scrollTo({left:a.offsetLeft-b.clientWidth/2+a.offsetWidth/2})}}
+addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);spy();
+</script>
+</body>
+</html>
