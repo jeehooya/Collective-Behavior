@@ -124,24 +124,31 @@ let w=0,H=0,h=0,p=[],m=null,pt=null;
 function make(i){return{x:Math.random()*w,y:Math.random()*H,vx:Math.random()-.5,vy:Math.random()-.5,s:24,t:WORD[i%18],a:.8,r:(Math.random()-.5)*.6,orbit:30+Math.random()*260,dir:Math.random()<.85?1:-1,pull:.6+Math.random()*.8}}
 // scrolling shrinks the header from the full screen to its resting size
 function fit(){const rest=Math.min(720,Math.max(420,innerHeight*.76)),d=Math.max(0,Math.min(scrollY,H-rest));cover.style.top=d+'px';document.querySelector('.bar').classList.toggle('clear',scrollY<8);h=H-d;cover.style.height=h+'px'}
-function size(){const d=devicePixelRatio||1,ow=w,oh=H;w=c.clientWidth;H=hero.clientHeight;c.width=w*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+function size(){const d=Math.min(2,devicePixelRatio||1);if(d!==dpr||!sprites.C){dpr=d;makeSprites()}const ow=w,oh=H;w=c.clientWidth;H=hero.clientHeight;c.width=w*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
 if(ow)for(const q of p){q.x*=w/ow;q.y*=H/oh}
 const n=Math.round(Math.min(520,w*H/2200));while(p.length<n)p.push(make(p.length));p.length=n;fit();draw()}
-function draw(){x.clearRect(0,0,w,H);x.textAlign='center';x.textBaseline='middle';for(const q of p){x.save();x.translate(q.x,q.y);x.rotate(q.r);x.font='300 '+q.s+'px Archivo,sans-serif';x.fillStyle=`rgba(18,18,18,${q.a})`;x.fillText(q.t,0,0);x.restore()}}
+const sprites={};let dpr=1;
+function makeSprites(){for(const ch of new Set(WORD)){const o=document.createElement('canvas');o.width=o.height=32*dpr;const g=o.getContext('2d');g.scale(dpr,dpr);g.font='300 24px Archivo,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle='rgba(18,18,18,.8)';g.fillText(ch,16,16);sprites[ch]=o}}
+function draw(){x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,H);for(const q of p){const a=Math.cos(q.r)*dpr,b=Math.sin(q.r)*dpr;x.setTransform(a,b,-b,a,q.x*dpr,q.y*dpr);x.drawImage(sprites[q.t],-16,-16,32,32)}}
 function step(){
 if(pt){const r=c.getBoundingClientRect(),b=cover.getBoundingClientRect();m=pt.y>=b.top&&pt.y<=b.bottom?{x:pt.x-r.left,y:pt.y-r.top}:null}else m=null;
 const G=48,cells=new Map();
-for(const q of p){const k=(q.x/G|0)+','+(q.y/G|0);(cells.get(k)||cells.set(k,[]).get(k)).push(q)}
+for(const q of p){const k=(q.x/G|0)*4096+(q.y/G|0);(cells.get(k)||cells.set(k,[]).get(k)).push(q)}
 for(const q of p){
 const cx=q.x/G|0,cy=q.y/G|0;let n=0,ax=0,ay=0,sx=0,sy=0;
-for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(const o of cells.get((cx+i)+','+(cy+j))||[]){if(o===q)continue;const dx=q.x-o.x,dy=q.y-o.y,d=Math.hypot(dx,dy);if(d>G||!d)continue;n++;ax+=o.vx;ay+=o.vy;if(d<22){sx+=dx/d*(1-d/22);sy+=dy/d*(1-d/22)}}
+for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(const o of cells.get((cx+i)*4096+(cy+j))||[]){if(o===q)continue;const dx=q.x-o.x,dy=q.y-o.y,d=Math.hypot(dx,dy);if(d>G||!d)continue;n++;ax+=o.vx;ay+=o.vy;if(d<22){sx+=dx/d*(1-d/22);sy+=dy/d*(1-d/22)}}
 if(n){q.vx+=(ax/n-q.vx)*.04+sx*.25;q.vy+=(ay/n-q.vy)*.04+sy*.25}
 if(m){const dx=m.x-q.x,dy=m.y-q.y,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d,f=Math.max(-1,Math.min(1,(d-q.orbit)/160))*.45*q.pull,sw=d<q.orbit*1.8?.09*q.dir:0;q.vx+=ux*f-uy*sw;q.vy+=uy*f+ux*sw;q.vx*=.94;q.vy*=.94}
 q.vx*=.99;q.vy*=.99;
 if(Math.hypot(q.vx,q.vy)<.25){q.vx+=(Math.random()-.5)*.1;q.vy+=(Math.random()-.5)*.1}
 q.x+=q.vx;q.y+=q.vy;
 if(!m){q.x=(q.x+w)%w;q.y=(q.y+h)%h}}
-draw();requestAnimationFrame(step)}
+}
+const TICK=1000/120;let prev=0,acc=0;
+function loop(t){requestAnimationFrame(loop);acc+=Math.min(50,t-(prev||t));prev=t;
+if(scrollY>H){acc=0;return}
+let n=0;while(acc>=TICK&&n<6){step();acc-=TICK;n++}
+if(n)draw()}
 const at=e=>pt={x:e.clientX,y:e.clientY},off=()=>pt=null;
 addEventListener('pointermove',at);addEventListener('pointerdown',at);
 addEventListener('touchmove',e=>at(e.touches[0]),{passive:true});addEventListener('touchend',off);addEventListener('touchcancel',off);
@@ -153,7 +160,7 @@ addEventListener('scroll',()=>{const y=scrollY,up=y<last;last=y;
 if(y<=0||!up){filling=false;return}
 if(!filling&&y<H*.4){filling=true;scrollTo({top:0,behavior:still?'auto':'smooth'})}},{passive:true});
 let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw||hero.clientHeight!==H){lw=innerWidth;size()}else fit()});
-size();document.fonts?.load('300 24px Archivo').then(draw);if(!still)requestAnimationFrame(step);
+size();document.fonts?.load('300 24px Archivo').then(()=>{makeSprites();draw()});if(!still)requestAnimationFrame(loop);
 // highlight the menu item for the section under the bar
 const links=[...document.querySelectorAll('.bar a')];let cur;
 function spy(){const line=innerHeight*.35,end=scrollY+innerHeight>=document.documentElement.scrollHeight-2;let a=null;
